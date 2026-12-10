@@ -1,0 +1,85 @@
+{
+  "basics": {
+    "fullName": "Alex Example",
+    "headline": "Software Engineer",
+    "email": "alex@example.com",
+    "phone": "+00 000 000 000",
+    "location": "Lisbon, Portugal",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/example" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/example" }
+    ],
+    "summary": ""
+  },
+  "workAuthorization": {
+    "citizenships": ["Portuguese"],
+    "authorizedRegions": ["European Union"],
+    "needsSponsorshipFor": ["United Kingdom", "United States"],
+    "notes": ""
+  },
+  "preferences": {
+    "targetRoles": ["Backend Engineer", "Full Stack Engineer"],
+    "seniority": ["Junior", "Mid"],
+    "preferredRegions": ["Remote", "Europe"],
+    "remoteOk": true,
+    "openToRelocation": true,
+    "relocationNotes": "Open to Berlin, Amsterdam or Dubai.",
+    "salaryExpectation": "",
+    "noticePeriod": "1 month",
+    "earliestStart": "",
+    "dealBreakers": ["Unpaid trial work"],
+    "interests": ["Developer tools", "Fintech"]
+  },
+  "skills": [
+    { "category": "Languages", "items": ["TypeScript", "Python", "SQL"] },
+    { "category": "Frameworks", "items": ["React", "Node.js", "FastAPI"] },
+    { "category": "Tools", "items": ["PostgreSQL", "Docker", "GitHub Actions"] }
+  ],
+  "experience": [
+    {
+      "id": "exp_1",
+      "title": "Software Engineer",
+      "company": "Example Corp",
+      "location": "Lisbon",
+      "start": "2024-01",
+      "end": "",
+      "current": true,
+      "employmentType": "Full-time",
+      "highlights": [
+        "Built and maintain REST APIs in Node.js for an internal billing tool.",
+        "Moved CI from a shared Jenkins server to GitHub Actions."
+      ],
+      "tech": ["TypeScript", "Node.js", "PostgreSQL", "GitHub Actions"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_1",
+      "name": "Example Tracker",
+      "context": "Personal project",
+      "description": "A small web app for tracking reading lists.",
+      "url": "",
+      "tech": ["React", "FastAPI"],
+      "highlights": []
+    }
+  ],
+  "education": [
+    {
+      "id": "edu_1",
+      "institution": "Example University",
+      "degree": "BSc",
+      "field": "Computer Science",
+      "start": "2019-09",
+      "end": "2023-07",
+      "details": ""
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    { "name": "Portuguese", "level": "Native" },
+    { "name": "English", "level": "Fluent" }
+  ],
+  "achievements": [],
+  "writingStyle": { "sample": "", "guidance": "Direct and plain. No buzzwords." },
+  "standardAnswers": []
+}
