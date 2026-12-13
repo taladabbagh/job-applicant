@@ -83,10 +83,12 @@ function StatusFooter() {
         <Meter value={data.completeness} tone="accent" />
         {data.missing > 0 && <div className="text-muted">{data.missing} question{data.missing > 1 ? "s" : ""} for you</div>}
       </Link>
-      <Link href="/settings" className="flex items-center gap-2 border-t border-border pt-2.5">
-        <Sparkles className={cn("size-3.5", data.aiConfigured ? "text-accent" : "text-faint")} />
-        <span className={data.aiConfigured ? "text-fg-2" : "text-muted"}>{data.aiConfigured ? "AI analysis on" : "AI not configured"}</span>
-      </Link>
+      {data.aiConfigured && (
+        <Link href="/settings" className="flex items-center gap-2 border-t border-border pt-2.5">
+          <Sparkles className="size-3.5 text-accent" />
+          <span className="text-fg-2">AI analysis on</span>
+        </Link>
+      )}
     </div>
   );
 }

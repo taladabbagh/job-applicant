@@ -322,12 +322,12 @@ export function ApplicationView({ job, materials, versions, aiConfigured, onChan
           title={job.status === "preparing" ? "Drafting…" : "No application materials yet"}
           action={
             <div className="flex flex-wrap justify-center gap-2">
-              <Button variant="primary" icon={<Sparkles className="size-4" />} loading={busy === "generate"} disabled={!aiConfigured || !!busy} onClick={() => setRegenOpen(true)}>Draft with AI</Button>
-              <Button icon={<UserRound className="size-4" />} loading={busy === "baseline"} disabled={!!busy} onClick={baseline}>Start from my profile</Button>
+              {aiConfigured && <Button variant="primary" icon={<Sparkles className="size-4" />} loading={busy === "generate"} disabled={!!busy} onClick={() => setRegenOpen(true)}>Draft with AI</Button>}
+              <Button variant={aiConfigured ? undefined : "primary"} icon={<UserRound className="size-4" />} loading={busy === "baseline"} disabled={!!busy} onClick={baseline}>Start from my profile</Button>
             </div>
           }
         >
-          AI drafts a tailored ATS-friendly CV, a cover letter if useful, answers to application questions, salary guidance and interview talking points: all grounded in your profile. Or start from your untailored profile and edit by hand.
+          {aiConfigured ? "AI drafts a tailored ATS-friendly CV, a cover letter if useful, answers to application questions, salary guidance and interview talking points: all grounded in your profile. Or start from your untailored profile and edit by hand." : "Start from your profile, then tailor the CV and letter by hand."}
         </EmptyState>
         {regenDialog()}
       </Card>
@@ -377,7 +377,7 @@ export function ApplicationView({ job, materials, versions, aiConfigured, onChan
         </div>
         <div className="flex flex-wrap gap-2">
           {dirty && <Button variant="primary" loading={busy === "save"} onClick={save}>Save changes</Button>}
-          <Button icon={<Sparkles className="size-4" />} disabled={!aiConfigured || !!busy} onClick={() => setRegenOpen(true)}>{draft.generatedBy === "ai" ? "Regenerate" : "Draft with AI"}</Button>
+          {aiConfigured && <Button icon={<Sparkles className="size-4" />} disabled={!!busy} onClick={() => setRegenOpen(true)}>{draft.generatedBy === "ai" ? "Regenerate" : "Draft with AI"}</Button>}
           <a href={`/api/jobs/${job.id}/documents/cv`} className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3.5 text-sm font-medium hover:bg-surface-2"><Download className="size-4" />CV .docx</a>
           {draft.coverLetter.text && <a href={`/api/jobs/${job.id}/documents/cover-letter`} className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3.5 text-sm font-medium hover:bg-surface-2"><FileText className="size-4" />Letter .docx</a>}
         </div>

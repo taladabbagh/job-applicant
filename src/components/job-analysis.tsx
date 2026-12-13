@@ -134,6 +134,10 @@ function FactRow({ label, fact }: { label: string; fact: Fact }) {
 export function AnalysisView({ job, onAnalyze, analyzing, aiConfigured }: { job: Job; onAnalyze: () => void; analyzing: boolean; aiConfigured: boolean }) {
   const a: AiAnalysis | null = job.analysis;
   if (!a) {
+    // Without AI, the free heuristic pre-score is the analysis; no upsell card.
+    if (!aiConfigured) {
+      return job.heuristic ? <HeuristicCard h={job.heuristic} /> : null;
+    }
     return (
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card>
